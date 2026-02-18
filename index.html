@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Clone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font Awesome v6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li class="brand">
+            <img src="image/LOGO.png"> Spotify
+        </li>
+        <li>Home</li>
+        <li>About</li>
+    </ul>
+</nav>
+
+<div class="container">
+   <div class="songlist"></div>
+    <div>
+        <div class="songItemcondainer"></div>
+        <div class="songItem">
+            <img src="image/Cover-1.png" alt="1">
+            <span class="songName">DeeWani-Mastani</span>
+            <span class="songlistplay"><span class="timestamp">05:39<i id="0" class="far songItemPlay  fa-3x fa-play-circle"></i></span></span>
+        </div>
+
+
+         <div class="songItem">
+            <img src="image/Cover-2.png" alt="1">
+            <span class="songName">Neela-Nilave</span>
+            <span class="songlistplay"><span class="timestamp">04:12<i id="1" class="far songItemPlay  fa-3x fa-play-circle"></i></span></span>
+        </div>
+
+         <div class="songItem">
+            <img src="image/Cover--3.png" alt="1">
+            <span class="songName">BEKHAYALI-KABIR</span>
+            <span class="songlistplay"><span class="timestamp">06:10<i id="2" class="far songItemPlay  fa-3x fa-play-circle"></i></span></span>
+        </div>
+
+         <div class="songItem">
+            <img src="image/Cover--4.png" alt="1">
+            <span class="songName">Vaathilil aa vaathilil</span>
+            <span class="songlistplay"><span class="timestamp">04:54<i id="3" class="far songItemPlay  fa-3x fa-play-circle"></i></span></span>
+        </div>
+
+         <div class="songItem">
+            <img src="image/Cover--5.png" alt="1">
+            <span class="songName">Tum Hi Ho</span>
+            <span class="songlistplay"><span class="timestamp">04:22<i id="4" class="far songItemPlay  fa-3x fa-play-circle"></i></span></span>
+        </div>
+
+         <div class="songItem">
+            <img src="image/Cover--6.png" alt="1">
+            <span class="songName">Samjhawan</span>
+            <span class="songlistplay"><span class="timestamp">04:29<i id="5" class="far songItemPlay  fa-3x fa-play-circle"></i></span></span>
+        </div>
+
+
+         <div class="songItem">
+            <img src="image/Cover--7.png" alt="1">
+            <span class="songName">Karnishe Alta Makhano Lofi Mix Saavn</span>
+            <span class="songlistplay"><span class="timestamp">05:37<i id="6" class="far songItemPlay  fa-3x fa-play-circle"></i></span></span>
+        </div>
+
+
+         <div class="songItem">
+            <img src="image/Cover--8.png" alt="1">
+            <span class="songName">Jugg</span>
+            <span class="songlistplay"><span class="timestamp">03:28<i id="7" class="far songItemPlay  fa-3x fa-play-circle"></i></span></span>
+        </div>
+
+
+
+         <div class="songItem">
+            <img src="image/Cover--9.png" alt="1">
+            <span class="songName">Flying-Dreams</span>
+            <span class="songlistplay"><span class="timestamp">02:38<i id="8" class="far songItemPlay  fa-3x fa-play-circle"></i></span></span>
+        </div>
+
+
+         <div class="songItem">
+            <img src="image/Cover--10.png" alt="1">
+            <span class="songName">You-Never-can-Tell</span>
+            <span class="songlistplay"><span class="timestamp">02:10<i id="9" class="far songItemPlay  fa-3x fa-play-circle"></i></span></span>
+        </div>
+
+
+    </div>
+</div>
+
+
+<div class="bottom">
+    <input type="range" id="myprogressBar" min="0" max="100" value="0">
+
+    <div class="icons">
+        <i class="fas fa-3x fa-step-backward" id="previous"></i>
+        <i class="fa-solid fa-play fa-3x" id="masterPlay"></i>
+        <i class="fas fa-3x fa-step-forward" id="next"></i>
+    </div>
+
+<div class="songInfo">
+        <img src="image/wave i.png" width="72px" alt="" id="gif"> <span id="masterSongName"></span>
+    </div>
+    
+
+
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
