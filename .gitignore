@@ -1,0 +1,6 @@
+# Ignore audio files
+*.mp3
+
+# Ignore large assets if needed
+*.wav
+*.zip
