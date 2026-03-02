@@ -1,104 +1,65 @@
+/* ================= RESET ================= */
+
 *{
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
-
-
-h2{
-    margin-top: -40px;   /* move up */
-}
-
 
 body{
     background-color: rgb(236, 210, 176);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(18,18,18,0.98) 100%);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
 nav ul{
     display: flex;
     align-items: center;
     list-style: none;
-    height: 65px;
-    background: black;
+    height: 70px;
     color: white;
-}
-
-nav ul li{
-    padding: 0 12px;
+    padding: 0 40px;
+    justify-content: space-between;
 }
 
 .brand{
     display: flex;
     align-items: center;
-    font-size: 1.3rem;
-    font-weight: bolder;
+    font-size: 1.5rem;
+    font-weight: 700;
 }
 
 .brand img{
-    width: 60px;
-    margin-right: 10px;
+    width: 50px;
+    margin-right: 12px;
 }
+
+/* ================= MAIN CONTAINER ================= */
 
 .container{
     min-height: 55vh;
     background-color: black;
     color: white;
-    padding: 20px;
-    font-family: 'Varela Round', sans-serif;
+    padding: 34px;
     display: flex;
     width: 1400px;
-    margin: 23PX auto;
+    margin: 23px auto;
     border-radius: 12px;
-    padding: 34px;
     background-image: url("image/bg.png");
-    background-position: 70% center; 
-
+    background-position: 70% center;
 }
 
-.bottom{
-    position: sticky;
-    bottom: 0;
-    height: 130px;
-    background: black;
-    color: white;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-#myprogressBar{
-    width: 80vw;
-    cursor: pointer;
-}
-
-.icons{
-    margin-top: 14px;
-}
-
-.icons i{
-    margin: 0 15px;
-    cursor: pointer;
-    color: white;
-}
-
-.icons i:hover{
-    color: #1db954;
-}
-
-
-#myprogressBar{
-    width: 80vw;
-    cursor: pointer;
-
-}
-
-
-.songItemcontainer{
-    margin-top: 74px;
-}
-
-
+/* ================= SONG ITEM ================= */
 
 .songItem{
     display: flex;
@@ -109,100 +70,158 @@ nav ul li{
     background: white;
     color: black;
     border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    transition: all 0.3s ease;
     width: 600px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
 }
 
 .songItem:hover{
-    transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    background: #f4fff8;
+    cursor: pointer;
 }
 
-/* song image */
-.songItem img:first-child{
+/* Hover Preview Label */
+
+.songItem::after{
+    content: "Preview";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%) translateX(40px);
+    background: #1db954;
+    color: white;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+.songItem:hover::after{
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+.songItem img{
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    object-fit: cover;
-    transition: opacity 0.8s ease-in;
 }
 
-/* middle info */
+/* ================= PLAYER BAR ================= */
+
+.bottom{
+    position: sticky;
+    bottom: 0;
+    height: 130px;
+    background: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= PROGRESS BAR ================= */
+
+#myprogressBar{
+    width: 80vw;
+    appearance: none;
+    height: 6px;
+    border-radius: 10px;
+    background: linear-gradient(to right, #1db954, #1ed760);
+    cursor: pointer;
+}
+
+#myprogressBar::-webkit-slider-thumb{
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 10px rgba(29,185,84,0.9);
+}
+
+/* ================= CONTROL ICONS ================= */
+
+.icons{
+    margin-top: 14px;
+}
+
+.icons i{
+    margin: 0 15px;
+    cursor: pointer;
+    color: white;
+    transition: all 0.25s ease;
+}
+
+.icons i:hover{
+    color: #1db954;
+    transform: scale(1.15);
+}
+
+/* ================= SONG INFO ================= */
+
 .songInfo{
     position: absolute;
     left: 10vw;
-    font-family: 'varel Round',sans-serif;
 }
 
-.songName{
-    font-size: 20px;
-    font-weight: 600;
-    color: black;
+/* ================= PLAYING GIF ================= */
+
+#gif{
+    width: 110px;
+    opacity: 0;
+    transition: 0.4s ease;
 }
 
-.artistName{
-    font-size: 12px;
-    color: #666;
+#gif.active{
+    opacity: 1;
 }
 
-/* right section */
-.songRight{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+/* ================= PREMIUM MASTER PLAY BUTTON ================= */
 
-/* playing gif */
-.playingGif{
-    width: 20px;
-    height: 20px;
-}
-
-/* time */
-.timestamp{
-    font-size: 18px;
-    color: #030303;
-}
-
-/* play button */
-.playBtn{
-    font-size: 18px;
-    color: #1db954;
+#masterPlay{
     cursor: pointer;
-    transition: transform 0.2s;
+    font-size: 38px;
+    transition: all 0.35s ease;
+    border-radius: 50%;
+    padding: 10px;
 }
 
-.playBtn:hover{
+/* Hover */
+#masterPlay:hover{
     transform: scale(1.2);
 }
 
-
-#gif {
-    width: 110px;
-    height: auto;
-    opacity: 0;
-    margin-left: 10px;
-
-    /* Smooth animation */
-    transition: 
-        opacity 0.4s ease-in-out,
-        transform 0.4s ease-in-out;
-
-    /* Subtle visual polish */
-    filter: drop-shadow(0 4px 8px rgba(248, 4, 248, 0.35));
-    transform: scale(0.95);
+/* When Playing */
+#masterPlay.fa-pause{
+    color: #1db954;
+    background: rgba(29,185,84,0.12);
+    box-shadow: 0 0 18px rgba(29,185,84,0.6);
+    animation: pulsePlay 1.2s infinite;
 }
 
-
-#gif.active {
-    opacity: 1;
-    transform: scale(1);
+/* Glow Animation */
+@keyframes pulsePlay{
+    0%{ box-shadow: 0 0 0 rgba(29,185,84,0.6); }
+    50%{ box-shadow: 0 0 22px rgba(29,185,84,1); }
+    100%{ box-shadow: 0 0 0 rgba(29,185,84,0.6); }
 }
 
+/* ================= RESPONSIVE ================= */
 
-@media only screen and(max-width: 1100px) {
-    body {
-        background-color: red;
+@media only screen and (max-width: 1100px){
+
+    .container{
+        width: 95%;
+        flex-direction: column;
+    }
+
+    .songItem{
+        width: 100%;
     }
 }
