@@ -1,23 +1,7 @@
-import React, {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
-import {
-  type User,
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  signInWithPopup,
-  signOut,
-} from 'firebase/auth';
-import { auth, googleProvider } from '../../services/firebaseClient';
+import React, { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 
 type AuthContextValue = {
-  user: User | null;
+  user: null;
   loading: boolean;
   error: string | null;
   loginWithEmail: (email: string, password: string) => Promise<void>;
@@ -33,49 +17,28 @@ type AuthProviderProps = {
 };
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user] = useState<null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-      setUser(firebaseUser);
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, []);
-
   const loginWithEmail = async (email: string, password: string) => {
-    setError(null);
-    await signInWithEmailAndPassword(auth, email, password).catch((err) => {
-      setError(err.message);
-      throw err;
-    });
+    void email;
+    void password;
+    setError('Authentication is disabled in this build.');
   };
 
   const signupWithEmail = async (email: string, password: string) => {
-    setError(null);
-    await createUserWithEmailAndPassword(auth, email, password).catch((err) => {
-      setError(err.message);
-      throw err;
-    });
+    void email;
+    void password;
+    setError('Authentication is disabled in this build.');
   };
 
   const loginWithGoogle = async () => {
-    setError(null);
-    await signInWithPopup(auth, googleProvider).catch((err) => {
-      setError(err.message);
-      throw err;
-    });
+    setError('Authentication is disabled in this build.');
   };
 
   const logout = async () => {
     setError(null);
-    await signOut(auth).catch((err) => {
-      setError(err.message);
-      throw err;
-    });
   };
 
   const value = useMemo<AuthContextValue>(
